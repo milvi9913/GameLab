@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>GameLab — Cookie Clicker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../game.css">
+  <link rel="stylesheet" href="cookie.css">
+</head>
+<body>
+  <div class="top-wrapper" style="justify-content: center;">
+    <div class="header-left" style="text-align: center;">
+      <h1>GameLab</h1>
+      <div class="subtitle">Cookie Clicker</div>
+    </div>
+  </div>
+
+  <div class="game-container">
+    <div class="cookie-area">
+      <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400&auto=format&fit=crop" alt="Cookie" id="cookieImage" class="cookie-image">
+    </div>
+    <div class="score-display">
+      <h2>Печенье: <span id="cookieCount">0</span></h2>
+    </div>
+    <div class="upgrades">
+      <h3>Улучшения</h3>
+      <div class="upgrade" id="upgradeClick">
+        <span>Усилитель клика (+1 за клик)</span>
+        <button class="buy-btn" id="buyClickUpgrade">Купить (10 печенек)</button>
+      </div>
+      <div class="upgrade" id="upgradeAuto">
+        <span>Автокликер (1 в секунду)</span>
+        <button class="buy-btn" id="buyAutoUpgrade">Купить (50 печенек)</button>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="control-btn" id="resetBtn"><i class="fas fa-redo-alt"></i> Начать заново</button>
+    </div>
+    <div style="margin-top: 2rem;">
+      <a href="../index.html" class="back-link"><i class="fas fa-arrow-left"></i> Вернуться к играм</a>
+    </div>
+  </div>
+
+  <footer><p>© 2026 GameLab. Все игры представлены в ознакомительных целях.</p></footer>
+
+  <script src="cookie.js" defer></script>
+</body>
+</html>

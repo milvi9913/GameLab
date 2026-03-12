@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>GameLab — Города</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .game-container {
+      max-width: 600px;
+      margin: 2rem auto;
+      text-align: center;
+      background: rgba(20,30,45,.7);
+      backdrop-filter: blur(8px);
+      border-radius: 24px;
+      padding: 2rem;
+      border: 1px solid rgba(255,255,255,.05);
+    }
+    .cities-list {
+      background: rgba(0,0,0,.3);
+      border-radius: 16px;
+      padding: 1rem;
+      margin: 1rem 0;
+      min-height: 100px;
+      max-height: 200px;
+      overflow-y: auto;
+      text-align: left;
+      color: #b0b8d0;
+    }
+    .cities-list span {
+      display: inline-block;
+      background: rgba(255,255,255,.1);
+      padding: 0.3rem 0.8rem;
+      margin: 0.2rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+    }
+    .input-area {
+      display: flex;
+      gap: 10px;
+      margin: 1rem 0;
+    }
+    #cityInput {
+      flex: 1;
+      padding: 0.8rem;
+      border-radius: 40px;
+      border: 1px solid rgba(255,255,255,.2);
+      background: rgba(255,255,255,.1);
+      color: white;
+      font-size: 1rem;
+    }
+    #cityInput::placeholder {
+      color: #8a94b0;
+    }
+    .submit-btn {
+      background: linear-gradient(135deg,#3b82f6,#a855f7);
+      border: none;
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .2s;
+    }
+    .submit-btn:hover {
+      transform: scale(1.05);
+    }
+    .status {
+      font-size: 1.3rem;
+      margin: 1rem 0;
+      color: #fff;
+    }
+    .reset-btn {
+      background: linear-gradient(135deg,#3b82f6,#a855f7);
+      border: none;
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .2s;
+      margin-top: 1rem;
+    }
+    .reset-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 20px -5px #a855f7;
+    }
+    .error-message {
+      color: #ff6b6b;
+      margin-top: 0.5rem;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 2rem;
+      color: #a0afc0;
+      text-decoration: none;
+    }
+    .back-link:hover {
+      color: #ffb347;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-wrapper" style="justify-content: center;">
+    <div class="header-left" style="text-align: center;">
+      <h1>GameLab</h1>
+      <div class="subtitle">Города</div>
+    </div>
+  </div>
+
+  <div class="game-container">
+    <div class="cities-list" id="citiesList">
+      <!-- Список названных городов -->
+    </div>
+    <div class="status" id="status">Ход: Игрок 1</div>
+    <div class="input-area">
+      <input type="text" id="cityInput" placeholder="Введите город..." autocomplete="off">
+      <button class="submit-btn" id="submitBtn"><i class="fas fa-check"></i> Ответ</button>
+    </div>
+    <div id="errorMsg" class="error-message"></div>
+    <button class="reset-btn" id="resetBtn"><i class="fas fa-redo-alt"></i> Новая игра</button>
+    <div style="margin-top: 2rem;">
+      <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Вернуться к играм</a>
+    </div>
+  </div>
+
+  <footer><p>© 2026 GameLab. Все игры представлены в ознакомительных целях.</p></footer>
+
+  <script>
+    // База городов (небольшая для демонстрации)
+    const citiesDB = [
+      "москва", "санкт-петербург", "новосибирск", "екатеринбург", "казань",
+      "нижний новгород", "челябинск", "омск", "самара", "ростов-на-дону",
+      "уфа", "красноярск", "пермь", "воронеж", "волгоград",
+      "краснодар", "саратов", "тюмень", "тольятти", "ижевск",
+      "барнаул", "иркутск", "ульяновск", "хабаровск", "ярославль",
+      "владивосток", "махачкала", "томск", "оренбург", "кемерово",
+      "новокузнецк", "рязань", "астрахань", "набережные челны", "пенза",
+      "липецк", "киров", "чебоксары", "тула", "калининград",
+      "курск", "севастополь", "сочи", "тверь", "магнитогорск",
+      "бранденбург", "берлин", "париж", "лондон", "рим",
+      "мадрид", "варшава", "прага", "венгрия", "стокгольм"
+    ];
+
+    let usedCities = [];
+    let currentPlayer = 1; // 1 или 2
+    let lastLetter = ''; // последняя буква предыдущего города
+
+    const citiesListEl = document.getElementById('citiesList');
+    const statusEl = document.getElementById('status');
+    const cityInput = document.getElementById('cityInput');
+    const submitBtn = document.getElementById('submitBtn');
+    const errorMsg = document.getElementById('errorMsg');
+    const resetBtn = document.getElementById('resetBtn');
+
+    function normalizeCity(city) {
+      return city.trim().toLowerCase().replace(/[^а-яёa-z]/gi, '');
+    }
+
+    function updateUI() {
+      // отображаем список городов
+      citiesListEl.innerHTML = usedCities.map(c => `<span>${c}</span>`).join('');
+      statusEl.textContent = `Ход: Игрок ${currentPlayer}`;
+    }
+
+    function getLastLetter(city) {
+      const lastChar = city.slice(-1);
+      // Исключаем 'ь', 'ъ', 'ы' — берём предпоследнюю букву
+      if (lastChar === 'ь' || lastChar === 'ъ' || lastChar === 'ы') {
+        return city.slice(-2, -1);
+      }
+      return lastChar;
+    }
+
+    function isValidCity(city) {
+      const normalized = normalizeCity(city);
+      if (normalized.length < 2) return false;
+      // Проверка наличия в базе
+      return citiesDB.includes(normalized);
+    }
+
+    function isCityAvailable(city) {
+      return !usedCities.includes(city);
+    }
+
+    function handleSubmit() {
+      const rawCity = cityInput.value;
+      const normalized = normalizeCity(rawCity);
+      cityInput.value = '';
+
+      if (!normalized) {
+        errorMsg.textContent = 'Введите город';
+        return;
+      }
+
+      if (!isValidCity(normalized)) {
+        errorMsg.textContent = 'Город не найден в базе';
+        return;
+      }
+
+      if (!isCityAvailable(normalized)) {
+        errorMsg.textContent = 'Этот город уже называли';
+        return;
+      }
+
+      // Проверка на первую букву
+      if (usedCities.length > 0) {
+        const firstLetter = normalized[0];
+        if (firstLetter !== lastLetter) {
+          errorMsg.textContent = `Город должен начинаться на букву "${lastLetter.toUpperCase()}"`;
+          return;
+        }
+      }
+
+      // Всё хорошо, добавляем город
+      usedCities.push(normalized);
+      lastLetter = getLastLetter(normalized);
+      currentPlayer = currentPlayer === 1 ? 2 : 1;
+      errorMsg.textContent = '';
+      updateUI();
+    }
+
+    function resetGame() {
+      usedCities = [];
+      currentPlayer = 1;
+      lastLetter = '';
+      errorMsg.textContent = '';
+      cityInput.value = '';
+      updateUI();
+    }
+
+    submitBtn.addEventListener('click', handleSubmit);
+    resetBtn.addEventListener('click', resetGame);
+    cityInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') handleSubmit();
+    });
+
+    // Инициализация
+    resetGame();
+  </script>
+</body>
+</html>

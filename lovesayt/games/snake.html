@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>GameLab — Змейка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Общие стили проекта (выход на уровень выше) -->
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../game.css">
+  <!-- Стили игры Змейка -->
+  <link rel="stylesheet" href="snake.css">
+</head>
+<body>
+  <div class="top-wrapper" style="justify-content: center;">
+    <div class="header-left" style="text-align: center;">
+      <h1>GameLab</h1>
+      <div class="subtitle">Змейка</div>
+    </div>
+  </div>
+
+  <div class="game-container">
+    <canvas id="gameCanvas" width="400" height="400"></canvas>
+    <div class="score">Счёт: <span id="score">0</span></div>
+
+    <div class="controls">
+      <button class="control-btn" id="restartBtn"><i class="fas fa-redo-alt"></i> Новая игра</button>
+      <button class="control-btn" id="pauseBtn"><i class="fas fa-pause"></i> Пауза</button>
+    </div>
+
+    <div class="direction-panel">
+      <button class="dir-btn up" id="upBtn"><i class="fas fa-arrow-up"></i></button>
+      <button class="dir-btn left" id="leftBtn"><i class="fas fa-arrow-left"></i></button>
+      <button class="dir-btn down" id="downBtn"><i class="fas fa-arrow-down"></i></button>
+      <button class="dir-btn right" id="rightBtn"><i class="fas fa-arrow-right"></i></button>
+    </div>
+
+    <p style="color: #a0afc0; margin-top: 1rem;">Используйте стрелки на клавиатуре или кнопки</p>
+
+    <div style="margin-top: 2rem;">
+      <!-- Возврат на главную (на уровень выше) -->
+      <a href="../index.html" class="back-link"><i class="fas fa-arrow-left"></i> Вернуться к играм</a>
+    </div>
+  </div>
+
+  <footer><p>© 2026 GameLab. Все игры представлены в ознакомительных целях.</p></footer>
+
+  <!-- Скрипт игры Змейка -->
+  <script src="snake.js" defer></script>
+</body>
+</html>

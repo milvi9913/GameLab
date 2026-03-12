@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>GameLab — Brick Breaker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../game.css">
+  <link rel="stylesheet" href="BrickBreaker.css">
+</head>
+<body>
+  <div class="top-wrapper" style="justify-content: center;">
+    <div class="header-left" style="text-align: center;">
+      <h1>GameLab</h1>
+      <div class="subtitle">Brick Breaker</div>
+    </div>
+  </div>
+
+  <div class="game-container">
+    <canvas id="gameCanvas" width="600" height="400"></canvas>
+    <div class="score">Счёт: <span id="score">0</span></div>
+    
+    <div class="controls">
+      <button class="control-btn" id="restartBtn"><i class="fas fa-redo-alt"></i> Новая игра</button>
+      <button class="control-btn" id="pauseBtn"><i class="fas fa-pause"></i> Пауза</button>
+    </div>
+
+    <p style="color: #a0afc0; margin-top: 1rem;">Управляйте платформой мышью или касанием</p>
+
+    <div style="margin-top: 2rem;">
+      <a href="../index.html" class="back-link"><i class="fas fa-arrow-left"></i> Вернуться к играм</a>
+    </div>
+  </div>
+
+  <footer><p>© 2026 GameLab. Все игры представлены в ознакомительных целях.</p></footer>
+
+  <script src="BrickBreaker.js" defer></script>
+</body>
+</html>

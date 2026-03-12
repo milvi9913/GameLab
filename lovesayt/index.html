@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>GameLab — Каталог игр</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="game.css">
+  <script src="script.js" defer></script>
+  <script src="search.js" defer></script>
+<script src="theme.js"></script>
+<script src="animations.js"></script>
+</head>
+<body>
+  <div class="top-wrapper">
+    
+    <div class="header-left">
+      <div class="theme-toggle">
+  <button id="themeSwitch" class="theme-btn">
+    <i class="fas fa-sun"></i>
+    <i class="fas fa-moon"></i>
+  </button>
+</div>
+      <h1>GameLab</h1>
+      <div class="subtitle">Топ-5 игр для незабываемых приключений</div>
+    </div>
+    <div class="slider-card">
+      <div class="slider-container">
+        <div class="slider-viewport">
+          <div class="slides-track" id="slidesTrack">
+            <div class="slide item1"><span class="slide-caption">Rust</span></div>
+            <div class="slide item2"><span class="slide-caption">Dota2</span></div>
+            <div class="slide item3"><span class="slide-caption">KS2</span></div>
+            <div class="slide item4"><span class="slide-caption">Satisfactory</span></div>
+            <div class="slide item5"><span class="slide-caption">Cyberpank_2077</span></div>
+          </div>
+        </div>
+        <button class="slider-btn prev" id="prevSlide">‹</button>
+        <button class="slider-btn next" id="nextSlide">›</button>
+      </div>
+      <div class="slider-dots" id="sliderDots"></div>
+      <div class="slider-footer">
+        <span class="counter" id="slideCounter">1 / 5</span>
+        <span class="autor">GameLab</span>
+      </div>
+    </div>
+  </div>
+
+  <header><h1>Скачивание игр со стима</h1></header>
+
+  <!-- Панель поиска и категорий -->
+  <div class="search-panel">
+    <div class="subtitle"><p1>В каталоге есть еще 50 игр, просто введите название!</p1></div>
+    <div class="search-bar">
+      <i class="fas fa-search search-icon"></i>
+      <input type="text" id="searchInput" placeholder="Поиск игр..." autocomplete="off">
+    </div>
+    <div class="category-filters">
+      <button class="category-btn" data-category="steam">Steam</button>
+      <button class="category-btn" data-category="browser">Простые игры</button>
+      <button class="category-btn" id="showAllBtn">Показать все игры</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Раздел Игр из Steam -->
+    <div class="game-section" data-section="steam">
+      <div class="section-title">
+        <h2>🎮 <span class="gradient-title">Игры из Steam</span></h2>
+        <div class="title-underline"></div>
+      </div>
+      <div class="games-grid">
+        <!-- Карточки Steam (оригинальные) -->
+        <div class="game-card" data-category="steam" data-name="rust" data-description="Жестокий мир выживания, где главные враги — другие игроки. Стройте, крафтите, сражайтесь.">
+          <img class="game-image" src="media/rust.jpg" alt="Rust" loading="lazy">
+          <div class="game-info">
+            <div class="game-title">Rust</div>
+            <div class="game-description">Жестокий мир выживания, где главные враги — другие игроки. Стройте, крафтите, сражайтесь.</div>
+            <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2018</span><i class="fas fa-users"></i><span>Мультиплеер</span></div>
+            <a href="https://store.steampowered.com/app/252490/Rust/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+          </div>
+        </div>
+
+        <div class="game-card" data-category="steam" data-name="dota 2" data-description="Легендарная MOBA с глубокой механикой, сотней героев и миллионами фанатов по всему миру.">
+          <img class="game-image" src="media/dota2.jpg" alt="Dota 2" loading="lazy">
+          <div class="game-info">
+            <div class="game-title">Dota 2</div>
+            <div class="game-description">Легендарная MOBA с глубокой механикой, сотней героев и миллионами фанатов по всему миру.</div>
+            <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2013</span><i class="fas fa-globe"></i><span>Бесплатная</span></div>
+            <a href="https://store.steampowered.com/app/570/Dota_2/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+          </div>
+        </div>
+
+        <div class="game-card" data-category="steam" data-name="counter-strike 2" data-description="Кооперативный шутер, оружия. KS2 — легенда жанра.">
+          <img class="game-image" src="media/ks2.jpg" alt="Counter-Strike 2" loading="lazy">
+          <div class="game-info">
+            <div class="game-title">Counter-Strike 2</div>
+            <div class="game-description">Кооперативный шутер, оружия. KS2 — легенда жанра.</div>
+            <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2012 г.</span><i class="fas fa-user-friends"></i><span>Кооператив</span></div>
+            <a href="https://store.steampowered.com/app/730/CounterStrike_2/?l=russian" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+          </div>
+        </div>
+
+        <div class="game-card" data-category="steam" data-name="satisfactory" data-description="3D-песочница про строительство заводов на инопланетном мире. Автоматизация, исследования, красота.">
+          <img class="game-image" src="media/Satisfactory.jpg" alt="Satisfactory" loading="lazy">
+          <div class="game-info">
+            <div class="game-title">Satisfactory</div>
+            <div class="game-description">3D-песочница про строительство заводов на инопланетном мире. Автоматизация, исследования, красота.</div>
+            <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2020</span><i class="fas fa-cogs"></i><span>Стратегия</span></div>
+            <a href="https://store.steampowered.com/app/526870/Satisfactory/?l=russian" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+          </div>
+        </div>
+
+        <div class="game-card" data-category="steam" data-name="cyberpunk 2077" data-description="RPG в открытом мире Найт-Сити. Киберпанк, сюжет, свобода выбора и стиль.">
+          <img class="game-image" src="media/Cyberpunk 2077.jpg" alt="Cyberpunk 2077" loading="lazy">
+          <div class="game-info">
+            <div class="game-title">Cyberpunk 2077</div>
+            <div class="game-description">RPG в открытом мире Найт-Сити. Киберпанк, сюжет, свобода выбора и стиль.</div>
+            <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2020</span><i class="fas fa-male"></i><span>Одиночная</span></div>
+            <a href="https://store.steampowered.com/app/1091500/Cyberpunk_2077/?l=russian" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+          </div>
+        </div>
+
+        <!-- ========== 50 СКРЫТЫХ ИГР ========== -->
+        <!-- 1. PUBG -->
+        <div class="game-card hidden-game" data-category="steam" data-name="pubg battlegrounds" data-description="Королевская битва, где 100 игроков сражаются до последнего выжившего.">
+          <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/header.jpg" alt="PUBG: BATTLEGROUNDS" loading="lazy">
+          <div class="game-info">
+            <div class="game-title">PUBG: BATTLEGROUNDS</div>
+            <div class="game-description">Королевская битва, где 100 игроков сражаются до последнего выжившего.</div>
+            <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2017</span><i class="fas fa-users"></i><span>Мультиплеер</span></div>
+            <a href="https://store.steampowered.com/app/578080/PUBG_BATTLEGROUNDS/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+          </div>
+        </div>
+
+        <!-- 2. Apex Legends -->
+        <div class="game-card hidden-game" data-category="steam" data-name="apex legends" data-description="Бесплатный геройский шутер от Respawn Entertainment.">
+          <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172470/header.jpg" alt="Apex Legends" loading="lazy">
+          <div class="game-info">
+            <div class="game-title">Apex Legends</div>
+            <div class="game-description">Бесплатный геройский шутер от Respawn Entertainment.</div>
+            <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2019</span><i class="fas fa-globe"></i><span>Бесплатная</span></div>
+            <a href="https://store.steampowered.com/app/1172470/Apex_Legends/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+          </div>
+        </div>
+
+        <!-- 3. Grand Theft Auto V -->
+        <div class="game-card hidden-game" data-category="steam" data-name="grand theft auto v gta 5" data-description="Культовый открытый мир Лос-Сантоса. Три персонажа, ограбления, онлайн.">
+          <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg" alt="Grand Theft Auto V" loading="lazy">
+          <div class="game-info">
+            <div class="game-title">Grand Theft Auto V</div>
+            <div class="game-description">Культовый открытый мир Лос-Сантоса. Три персонажа, ограбления, онлайн.</div>
+            <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2015</span><i class="fas fa-users"></i><span>Мультиплеер</span></div>
+            <a href="https://store.steampowered.com/app/271590/Grand_Theft_Auto_V/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+          </div>
+        </div>
+
+       
+    <!-- 4. The Witcher 3: Wild Hunt -->
+    <div class="game-card hidden-game" data-category="steam" data-name="witcher 3 wild hunt" data-description="Эпическое фэнтези-RPG с огромным миром и нелинейным сюжетом.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/header.jpg" alt="The Witcher 3: Wild Hunt" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">The Witcher 3: Wild Hunt</div>
+        <div class="game-description">Эпическое фэнтези-RPG с огромным миром и нелинейным сюжетом.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2015</span><i class="fas fa-male"></i><span>Одиночная</span></div>
+        <a href="https://store.steampowered.com/app/292030/The_Witcher_3_Wild_Hunt/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 5. Red Dead Redemption 2 -->
+    <div class="game-card hidden-game" data-category="steam" data-name="red dead redemption 2" data-description="Прекрасный вестерн с глубокой историей и открытым миром.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg" alt="Red Dead Redemption 2" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Red Dead Redemption 2</div>
+        <div class="game-description">Прекрасный вестерн с глубокой историей и открытым миром.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2019</span><i class="fas fa-male"></i><span>Одиночная</span></div>
+        <a href="https://store.steampowered.com/app/1174180/Red_Dead_Redemption_2/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 6. Call of Duty: Modern Warfare II -->
+    <div class="game-card hidden-game" data-category="steam" data-name="call of duty modern warfare 2" data-description="Новая часть легендарной серии шутеров.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/header.jpg" alt="Call of Duty: Modern Warfare II" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Call of Duty: Modern Warfare II</div>
+        <div class="game-description">Новая часть легендарной серии шутеров.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2022</span><i class="fas fa-users"></i><span>Мультиплеер</span></div>
+        <a href="https://store.steampowered.com/app/1938090/Call_of_Duty_Modern_Warfare_II/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 7. FIFA 23 -->
+    <div class="game-card hidden-game" data-category="steam" data-name="fifa 23" data-description="Официальный симулятор футбола с лицензиями и режимами.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1811260/header.jpg" alt="FIFA 23" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">FIFA 23</div>
+        <div class="game-description">Официальный симулятор футбола с лицензиями и режимами.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2022</span><i class="fas fa-users"></i><span>Мультиплеер</span></div>
+        <a href="https://store.steampowered.com/app/1811260/FIFA_23/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 8. NBA 2K23 -->
+    <div class="game-card hidden-game" data-category="steam" data-name="nba 2k23" data-description="Баскетбольный симулятор с реалистичной графикой.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1919590/header.jpg" alt="NBA 2K23" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">NBA 2K23</div>
+        <div class="game-description">Баскетбольный симулятор с реалистичной графикой.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2022</span><i class="fas fa-users"></i><span>Мультиплеер</span></div>
+        <a href="https://store.steampowered.com/app/1919590/NBA_2K23/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 9. Assassin's Creed Valhalla -->
+    <div class="game-card hidden-game" data-category="steam" data-name="assassins creed valhalla" data-description="RPG в мире викингов. Захватывающие завоевания и саги.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2208920/header.jpg" alt="Assassin's Creed Valhalla" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Assassin's Creed Valhalla</div>
+        <div class="game-description">RPG в мире викингов. Захватывающие завоевания и саги.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2020</span><i class="fas fa-male"></i><span>Одиночная</span></div>
+        <a href="https://store.steampowered.com/app/2208920/Assassins_Creed_Valhalla/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 10. Far Cry 6 -->
+    <div class="game-card hidden-game" data-category="steam" data-name="far cry 6" data-description="Шутер с открытым миром на тропическом острове. Партизанская война.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2369390/header.jpg
+" alt="Far Cry 6" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Far Cry 6</div>
+        <div class="game-description">Шутер с открытым миром на тропическом острове. Партизанская война.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2021</span><i class="fas fa-male"></i><span>Одиночная</span></div>
+        <a href="https://store.steampowered.com/app/2369390/Far_Cry_6/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 11. Battlefield 2042 -->
+    <div class="game-card hidden-game" data-category="steam" data-name="battlefield 2042" data-description="Масштабные сражения будущего с техникой и разрушениями.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1517290/header.jpg" alt="Battlefield 2042" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Battlefield 2042</div>
+        <div class="game-description">Масштабные сражения будущего с техникой и разрушениями.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2021</span><i class="fas fa-users"></i><span>Мультиплеер</span></div>
+        <a href="https://store.steampowered.com/app/1517290/Battlefield_2042/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 12. Rainbow Six Siege -->
+    <div class="game-card hidden-game" data-category="steam" data-name="rainbow six siege r6" data-description="Тактический шутер про штурм и оборону.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359550/header.jpg" alt="Rainbow Six Siege" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Rainbow Six Siege</div>
+        <div class="game-description">Тактический шутер про штурм и оборону.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2015</span><i class="fas fa-users"></i><span>Мультиплеер</span></div>
+        <a href="https://store.steampowered.com/app/359550/Rainbow_Six_Siege/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 13. Team Fortress 2 -->
+    <div class="game-card hidden-game" data-category="steam" data-name="team fortress 2 tf2" data-description="Бесплатный командный шутер с уникальными классами.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440/header.jpg" alt="Team Fortress 2" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Team Fortress 2</div>
+        <div class="game-description">Бесплатный командный шутер с уникальными классами.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2007</span><i class="fas fa-globe"></i><span>Бесплатная</span></div>
+        <a href="https://store.steampowered.com/app/440/Team_Fortress_2/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 14. Left 4 Dead 2 -->
+    <div class="game-card hidden-game" data-category="steam" data-name="left 4 dead 2 l4d2" data-description="Кооперативный зомби-шутер от Valve.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/550/header.jpg" alt="Left 4 Dead 2" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Left 4 Dead 2</div>
+        <div class="game-description">Кооперативный зомби-шутер от Valve.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2009</span><i class="fas fa-user-friends"></i><span>Кооператив</span></div>
+        <a href="https://store.steampowered.com/app/550/Left_4_Dead_2/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 15. Portal 2 -->
+    <div class="game-card hidden-game" data-category="steam" data-name="portal 2" data-description="Головоломка от первого лица с порталами и юмором.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/620/header.jpg" alt="Portal 2" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Portal 2</div>
+        <div class="game-description">Головоломка от первого лица с порталами и юмором.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2011</span><i class="fas fa-user-friends"></i><span>Кооператив</span></div>
+        <a href="https://store.steampowered.com/app/620/Portal_2/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 16. Half-Life: Alyx -->
+    <div class="game-card hidden-game" data-category="steam" data-name="half life alyx" data-description="VR-экшен во вселенной Half-Life.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/546560/header.jpg" alt="Half-Life: Alyx" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Half-Life: Alyx</div>
+        <div class="game-description">VR-экшен во вселенной Half-Life.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2020</span><i class="fas fa-male"></i><span>Одиночная</span></div>
+        <a href="https://store.steampowered.com/app/546560/HalfLife_Alyx/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 17. Death Stranding -->
+    <div class="game-card hidden-game" data-category="steam" data-name="death stranding" data-description="Необычная игра Хидео Кодзимы о доставке грузов в постапокалипсисе.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1190460/header.jpg" alt="Death Stranding" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Death Stranding</div>
+        <div class="game-description">Необычная игра Хидео Кодзимы о доставке грузов в постапокалипсисе.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2020</span><i class="fas fa-male"></i><span>Одиночная</span></div>
+        <a href="https://store.steampowered.com/app/1190460/Death_Stranding/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 18. Sekiro: Shadows Die Twice -->
+    <div class="game-card hidden-game" data-category="steam" data-name="sekiro shadows die twice" data-description="Экшен от FromSoftware в сеттинге феодальной Японии.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/814380/header.jpg" alt="Sekiro: Shadows Die Twice" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Sekiro: Shadows Die Twice</div>
+        <div class="game-description">Экшен от FromSoftware в сеттинге феодальной Японии.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2019</span><i class="fas fa-male"></i><span>Одиночная</span></div>
+        <a href="https://store.steampowered.com/app/814380/Sekiro_Shadows_Die_Twice/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 19. Elden Ring -->
+    <div class="game-card hidden-game" data-category="steam" data-name="elden ring" data-description="Новое фэнтези-RPG от создателей Dark Souls.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg" alt="Elden Ring" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Elden Ring</div>
+        <div class="game-description">Новое фэнтези-RPG от создателей Dark Souls.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2022</span><i class="fas fa-users"></i><span>Мультиплеер</span></div>
+        <a href="https://store.steampowered.com/app/1245620/ELDEN_RING/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 20. Dark Souls III -->
+    <div class="game-card hidden-game" data-category="steam" data-name="dark souls 3" data-description="Третья часть знаменитой сложной RPG.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/374320/header.jpg" alt="Dark Souls III" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Dark Souls III</div>
+        <div class="game-description">Третья часть знаменитой сложной RPG.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2016</span><i class="fas fa-users"></i><span>Мультиплеер</span></div>
+        <a href="https://store.steampowered.com/app/374320/DARK_SOULS_III/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 21. Bloodstained: Ritual of the Night -->
+    <div class="game-card hidden-game" data-category="steam" data-name="bloodstained ritual night" data-description="Духовный наследник Castlevania: Symphony of the Night.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/692850/header.jpg" alt="Bloodstained: Ritual of the Night" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Bloodstained: Ritual of the Night</div>
+        <div class="game-description">Духовный наследник Castlevania: Symphony of the Night.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2019</span><i class="fas fa-male"></i><span>Одиночная</span></div>
+        <a href="https://store.steampowered.com/app/692850/Bloodstained_Ritual_of_the_Night/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 22. Hades -->
+    <div class="game-card hidden-game" data-category="steam" data-name="hades" data-description="Roguelike в мире древнегреческой мифологии.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145360/header.jpg" alt="Hades" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Hades</div>
+        <div class="game-description">Roguelike в мире древнегреческой мифологии.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2020</span><i class="fas fa-male"></i><span>Одиночная</span></div>
+        <a href="https://store.steampowered.com/app/1145360/Hades/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 23. Cuphead -->
+    <div class="game-card hidden-game" data-category="steam" data-name="cuphead" data-description="Сложный платформер в стиле мультфильмов 1930-х.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/268910/header.jpg" alt="Cuphead" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Cuphead</div>
+        <div class="game-description">Сложный платформер в стиле мультфильмов 1930-х.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2017</span><i class="fas fa-user-friends"></i><span>Кооператив</span></div>
+        <a href="https://store.steampowered.com/app/268910/Cuphead/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 24. Hollow Knight -->
+    <div class="game-card hidden-game" data-category="steam" data-name="hollow knight" data-description="Метроидвания в мрачном подземном мире.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367520/header.jpg" alt="Hollow Knight" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Hollow Knight</div>
+        <div class="game-description">Метроидвания в мрачном подземном мире.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2017</span><i class="fas fa-male"></i><span>Одиночная</span></div>
+        <a href="https://store.steampowered.com/app/367520/Hollow_Knight/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 25. Stardew Valley -->
+    <div class="game-card hidden-game" data-category="steam" data-name="stardew valley" data-description="Фермерский симулятор с элементами RPG.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg" alt="Stardew Valley" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Stardew Valley</div>
+        <div class="game-description">Фермерский симулятор с элементами RPG.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2016</span><i class="fas fa-user-friends"></i><span>Кооператив</span></div>
+        <a href="https://store.steampowered.com/app/413150/Stardew_Valley/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 26. Terraria -->
+    <div class="game-card hidden-game" data-category="steam" data-name="terraria" data-description="Песочница с элементами выживания и приключений.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/105600/header.jpg" alt="Terraria" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Terraria</div>
+        <div class="game-description">Песочница с элементами выживания и приключений.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2011</span><i class="fas fa-user-friends"></i><span>Кооператив</span></div>
+        <a href="https://store.steampowered.com/app/105600/Terraria/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 27. Factorio -->
+    <div class="game-card hidden-game" data-category="steam" data-name="factorio" data-description="Автоматизация заводов и логистика.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/427520/header.jpg" alt="Factorio" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Factorio</div>
+        <div class="game-description">Автоматизация заводов и логистика.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2020</span><i class="fas fa-user-friends"></i><span>Кооператив</span></div>
+        <a href="https://store.steampowered.com/app/427520/Factorio/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 28. RimWorld -->
+    <div class="game-card hidden-game" data-category="steam" data-name="rimworld" data-description="Колония выживших на далёкой планете.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/294100/header.jpg" alt="RimWorld" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">RimWorld</div>
+        <div class="game-description">Колония выживших на далёкой планете.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2018</span><i class="fas fa-male"></i><span>Одиночная</span></div>
+        <a href="https://store.steampowered.com/app/294100/RimWorld/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 29. Don't Starve Together -->
+    <div class="game-card hidden-game" data-category="steam" data-name="dont starve together" data-description="Кооперативное выживание в мрачной вселенной.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/322330/header.jpg" alt="Don't Starve Together" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Don't Starve Together</div>
+        <div class="game-description">Кооперативное выживание в мрачной вселенной.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2016</span><i class="fas fa-user-friends"></i><span>Кооператив</span></div>
+        <a href="https://store.steampowered.com/app/322330/Dont_Starve_Together/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 30. ARK: Survival Evolved -->
+    <div class="game-card hidden-game" data-category="steam" data-name="ark survival evolved" data-description="Выживание с динозаврами и другими игроками.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/346110/header.jpg" alt="ARK: Survival Evolved" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">ARK: Survival Evolved</div>
+        <div class="game-description">Выживание с динозаврами и другими игроками.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2017</span><i class="fas fa-users"></i><span>Мультиплеер</span></div>
+        <a href="https://store.steampowered.com/app/346110/ARK_Survival_Evolved/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 31. Conan Exiles -->
+    <div class="game-card hidden-game" data-category="steam" data-name="conan exiles" data-description="Выживание в мире Конана-варвара.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/header.jpg" alt="Conan Exiles" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Conan Exiles</div>
+        <div class="game-description">Выживание в мире Конана-варвара.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2018</span><i class="fas fa-users"></i><span>Мультиплеер</span></div>
+        <a href="https://store.steampowered.com/app/440900/Conan_Exiles/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 32. 7 Days to Die -->
+    <div class="game-card hidden-game" data-category="steam" data-name="7 days to die" data-description="Зомби-выживание с крафтом и строительством.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/251570/header.jpg" alt="7 Days to Die" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">7 Days to Die</div>
+        <div class="game-description">Зомби-выживание с крафтом и строительством.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2013</span><i class="fas fa-users"></i><span>Мультиплеер</span></div>
+        <a href="https://store.steampowered.com/app/251570/7_Days_to_Die/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 33. The Forest -->
+    <div class="game-card hidden-game" data-category="steam" data-name="the forest" data-description="Хоррор на выживание на острове каннибалов.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/242760/header.jpg" alt="The Forest" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">The Forest</div>
+        <div class="game-description">Хоррор на выживание на острове каннибалов.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2018</span><i class="fas fa-user-friends"></i><span>Кооператив</span></div>
+        <a href="https://store.steampowered.com/app/242760/The_Forest/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 34. Green Hell -->
+    <div class="game-card hidden-game" data-category="steam" data-name="green hell" data-description="Выживание в амазонских джунглях.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/815370/header.jpg" alt="Green Hell" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Green Hell</div>
+        <div class="game-description">Выживание в амазонских джунглях.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2019</span><i class="fas fa-user-friends"></i><span>Кооператив</span></div>
+        <a href="https://store.steampowered.com/app/815370/Green_Hell/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 35. Subnautica -->
+    <div class="game-card hidden-game" data-category="steam" data-name="subnautica" data-description="Подводное выживание на инопланетной планете.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/264710/header.jpg" alt="Subnautica" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Subnautica</div>
+        <div class="game-description">Подводное выживание на инопланетной планете.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2018</span><i class="fas fa-male"></i><span>Одиночная</span></div>
+        <a href="https://store.steampowered.com/app/264710/Subnautica/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 36. No Man's Sky -->
+    <div class="game-card hidden-game" data-category="steam" data-name="no mans sky" data-description="Бесконечная вселенная для исследований.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/275850/header.jpg" alt="No Man's Sky" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">No Man's Sky</div>
+        <div class="game-description">Бесконечная вселенная для исследований.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2016</span><i class="fas fa-users"></i><span>Мультиплеер</span></div>
+        <a href="https://store.steampowered.com/app/275850/No_Mans_Sky/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 37. Elite Dangerous -->
+    <div class="game-card hidden-game" data-category="steam" data-name="elite dangerous" data-description="Космический симулятор с огромной галактикой.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359320/header.jpg" alt="Elite Dangerous" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Elite Dangerous</div>
+        <div class="game-description">Космический симулятор с огромной галактикой.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2015</span><i class="fas fa-users"></i><span>Мультиплеер</span></div>
+        <a href="https://store.steampowered.com/app/359320/Elite_Dangerous/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 38. Kerbal Space Program -->
+    <div class="game-card hidden-game" data-category="steam" data-name="kerbal space program" data-description="Симулятор космической программы с забавными зелёными человечками.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/220200/header.jpg" alt="Kerbal Space Program" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Kerbal Space Program</div>
+        <div class="game-description">Симулятор космической программы с забавными зелёными человечками.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2015</span><i class="fas fa-male"></i><span>Одиночная</span></div>
+        <a href="https://store.steampowered.com/app/220200/Kerbal_Space_Program/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 39. Civilization VI -->
+    <div class="game-card hidden-game" data-category="steam" data-name="civilization vi civ 6" data-description="Пошаговая стратегия, где вы ведёте свою цивилизацию к величию.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/289070/header.jpg" alt="Civilization VI" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Civilization VI</div>
+        <div class="game-description">Пошаговая стратегия, где вы ведёте свою цивилизацию к величию.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2016</span><i class="fas fa-users"></i><span>Мультиплеер</span></div>
+        <a href="https://store.steampowered.com/app/289070/Sid_Meiers_Civilization_VI/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 40. Total War: Warhammer III -->
+    <div class="game-card hidden-game" data-category="steam" data-name="total war warhammer 3" data-description="Грандиозные битвы в мире Warhammer Fantasy.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1142710/header.jpg" alt="Total War: Warhammer III" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Total War: Warhammer III</div>
+        <div class="game-description">Грандиозные битвы в мире Warhammer Fantasy.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2022</span><i class="fas fa-users"></i><span>Мультиплеер</span></div>
+        <a href="https://store.steampowered.com/app/1142710/Total_War_WARHAMMER_III/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 41. Age of Empires IV -->
+    <div class="game-card hidden-game" data-category="steam" data-name="age of empires 4" data-description="Возвращение легендарной стратегии в реальном времени.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1466860/header.jpg" alt="Age of Empires IV" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Age of Empires IV</div>
+        <div class="game-description">Возвращение легендарной стратегии в реальном времени.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2021</span><i class="fas fa-users"></i><span>Мультиплеер</span></div>
+        <a href="https://store.steampowered.com/app/1466860/Age_of_Empires_IV/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 42. Company of Heroes 3 -->
+    <div class="game-card hidden-game" data-category="steam" data-name="company of heroes 3" data-description="Тактическая RTS о Второй мировой.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1677280/header.jpg" alt="Company of Heroes 3" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Company of Heroes 3</div>
+        <div class="game-description">Тактическая RTS о Второй мировой.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2023</span><i class="fas fa-users"></i><span>Мультиплеер</span></div>
+        <a href="https://store.steampowered.com/app/1677280/Company_of_Heroes_3/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 43. Hearts of Iron IV -->
+    <div class="game-card hidden-game" data-category="steam" data-name="hearts of iron 4 hoi4" data-description="Глобальная стратегия о Второй мировой.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/394360/header.jpg" alt="Hearts of Iron IV" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Hearts of Iron IV</div>
+        <div class="game-description">Глобальная стратегия о Второй мировой.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2016</span><i class="fas fa-users"></i><span>Мультиплеер</span></div>
+        <a href="https://store.steampowered.com/app/394360/Hearts_of_Iron_IV/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 44. Europa Universalis IV -->
+    <div class="game-card hidden-game" data-category="steam" data-name="europa universalis 4 eu4" data-description="Глобальная стратегия в эпоху Возрождения.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/236850/header.jpg" alt="Europa Universalis IV" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Europa Universalis IV</div>
+        <div class="game-description">Глобальная стратегия в эпоху Возрождения.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2013</span><i class="fas fa-users"></i><span>Мультиплеер</span></div>
+        <a href="https://store.steampowered.com/app/236850/Europa_Universalis_IV/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 45. Crusader Kings III -->
+    <div class="game-card hidden-game" data-category="steam" data-name="crusader kings 3 ck3" data-description="Средневековая династическая стратегия.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1158310/header.jpg" alt="Crusader Kings III" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Crusader Kings III</div>
+        <div class="game-description">Средневековая династическая стратегия.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2020</span><i class="fas fa-users"></i><span>Мультиплеер</span></div>
+        <a href="https://store.steampowered.com/app/1158310/Crusader_Kings_III/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 46. Stellaris -->
+    <div class="game-card hidden-game" data-category="steam" data-name="stellaris" data-description="Космическая глобальная стратегия.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/281990/header.jpg" alt="Stellaris" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Stellaris</div>
+        <div class="game-description">Космическая глобальная стратегия.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2016</span><i class="fas fa-users"></i><span>Мультиплеер</span></div>
+        <a href="https://store.steampowered.com/app/281990/Stellaris/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 47. Surviving Mars -->
+    <div class="game-card hidden-game" data-category="steam" data-name="surviving mars" data-description="Строительство колонии на Марсе.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/464920/header.jpg" alt="Surviving Mars" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Surviving Mars</div>
+        <div class="game-description">Строительство колонии на Марсе.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2018</span><i class="fas fa-male"></i><span>Одиночная</span></div>
+        <a href="https://store.steampowered.com/app/464920/Surviving_Mars/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 48. Frostpunk -->
+    <div class="game-card hidden-game" data-category="steam" data-name="frostpunk" data-description="Градостроительный симулятор в ледяном апокалипсисе.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/323190/header.jpg" alt="Frostpunk" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Frostpunk</div>
+        <div class="game-description">Градостроительный симулятор в ледяном апокалипсисе.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2018</span><i class="fas fa-male"></i><span>Одиночная</span></div>
+        <a href="https://store.steampowered.com/app/323190/Frostpunk/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+    <!-- 49. Planet Zoo -->
+    <div class="game-card hidden-game" data-category="steam" data-name="planet zoo" data-description="Строительство и управление зоопарком.">
+      <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/703080/header.jpg" alt="Planet Zoo" loading="lazy">
+      <div class="game-info">
+        <div class="game-title">Planet Zoo</div>
+        <div class="game-description">Строительство и управление зоопарком.</div>
+        <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2019</span><i class="fas fa-male"></i><span>Одиночная</span></div>
+        <a href="https://store.steampowered.com/app/703080/Planet_Zoo/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+      </div>
+    </div>
+
+        <!-- 50. Two Point Campus -->
+        <div class="game-card hidden-game" data-category="steam" data-name="two point campus" data-description="Симулятор управления университетом.">
+          <img class="game-image" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1649080/header.jpg" alt="Two Point Campus" loading="lazy">
+          <div class="game-info">
+            <div class="game-title">Two Point Campus</div>
+            <div class="game-description">Симулятор управления университетом.</div>
+            <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2022</span><i class="fas fa-male"></i><span>Одиночная</span></div>
+            <a href="https://store.steampowered.com/app/1649080/Two_Point_Campus/" target="_blank" rel="noopener" class="btn-download"><i class="fab fa-steam"></i>Скачать в Steam</a>
+          </div>
+        </div>
+        <!-- ========== КОНЕЦ СКРЫТЫХ ИГР ========== -->
+      </div> <!-- закрывается games-grid Steam -->
+    </div> <!-- закрывается game-section Steam -->
+
+    <!-- Раздел Простых игр -->
+    <div class="game-section" data-section="browser">
+      <div class="section-title">
+        <h2>🕹️ <span class="gradient-title">Простые игры</span></h2>
+        <div class="title-underline"></div>
+      </div>
+      <div class="games-grid">
+        <!-- Крестики-нолики -->
+        <div class="game-card" data-category="browser" data-name="крестики нолики" data-description="Классическая игра для двоих. Поставьте три в ряд и победите!">
+          <img class="game-image" src="https://avatars.mds.yandex.net/i?id=69eb9545b31733bff60031b86483109a_l-5315900-images-thumbs&n=13" alt="Крестики-нолики" loading="lazy">
+          <div class="game-info">
+            <div class="game-title">Крестики-нолики</div>
+            <div class="game-description">Классическая игра для двоих. Поставьте три в ряд и победите!</div>
+            <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2025</span><i class="fas fa-user-friends"></i><span>Два игрока</span></div>
+            <a href="tic-tac-toe.html" class="btn-download"><i class="fas fa-play"></i>Играть</a>
+          </div>
+        </div>
+
+        <!-- Города -->
+        <div class="game-card" data-category="browser" data-name="города" data-description="Игра в слова: называйте города по цепочке. Проверьте свою эрудицию!">
+          <img class="game-image" src="https://play-lh.googleusercontent.com/7KoHz56NdVHbwS1OJ0i-7IX7rqIm9wv--Rxy0HyrW_5Tif6v4OU-JJcyB8EitVSGxtU" alt="Города" loading="lazy">
+          <div class="game-info">
+            <div class="game-title">Города</div>
+            <div class="game-description">Игра в слова: называйте города по цепочке. Проверьте свою эрудицию!</div>
+            <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2025</span><i class="fas fa-user-friends"></i><span>Два игрока</span></div>
+            <a href="cities.html" class="btn-download"><i class="fas fa-play"></i>Играть</a>
+          </div>
+        </div>
+
+        <!-- Змейка -->
+        <div class="game-card" data-category="browser" data-name="змейка" data-description="Классическая змейка. Собирайте еду и не врезайтесь в хвост!">
+          <img class="game-image" src="media/zmeyka.avif" alt="Змейка" loading="lazy">
+          <div class="game-info">
+            <div class="game-title">Змейка</div>
+            <div class="game-description">Классическая змейка. Собирайте еду и не врезайтесь в хвост!</div>
+            <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2025</span><i class="fas fa-user"></i><span>Одиночная</span></div>
+            <a href="games/snake.html" class="btn-download"><i class="fas fa-play"></i>Играть</a>
+          </div>
+        </div>
+
+        <!-- Cookie Clicker -->
+        <div class="game-card" data-category="browser" data-name="cookie clicker" data-description="Кликайте по печенью, зарабатывайте очки и покупайте улучшения!">
+          <img class="game-image" src="media/cookie.avif" alt="Cookie Clicker" loading="lazy">
+          <div class="game-info">
+            <div class="game-title">Cookie Clicker</div>
+            <div class="game-description">Кликайте по печенью, зарабатывайте очки и покупайте улучшения!</div>
+            <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2025</span><i class="fas fa-user"></i><span>Одиночная</span></div>
+            <a href="cookie/cookie.html" class="btn-download"><i class="fas fa-play"></i>Играть</a>
+          </div>
+        </div>
+
+        <!-- Brick Breaker (Арканоид) -->
+        <div class="game-card" data-category="browser" data-name="brick breaker арканоид" data-description="Разбейте все кирпичи шариком, управляя платформой. Классическая аркада!">
+          <img class="game-image" src="media/BrickBreaker.avif" alt="Brick Breaker" loading="lazy">
+          <div class="game-info">
+            <div class="game-title">Brick Breaker</div>
+            <div class="game-description">Разбейте все кирпичи шариком, управляя платформой. Классическая аркада!</div>
+            <div class="game-meta"><i class="fas fa-calendar-alt"></i><span>2025</span><i class="fas fa-user"></i><span>Одиночная</span></div>
+            <a href="BrickBreaker/BrickBreaker.html" class="btn-download"><i class="fas fa-play"></i>Играть</a>
+          </div>
+        </div>
+      </div> <!-- закрывается games-grid Простые игры -->
+    </div> <!-- закрывается game-section Простые игры -->
+
+    <!-- Сообщение при отсутствии результатов -->
+    <div id="noResults" class="no-results" style="display: none;">😕 По вашему запросу ничего не найдено</div>
+  </div> <!-- закрывается container -->
+
+  <div class="vid"><span><a href="privelegy.html">Наши преимущества</a></span></div>
+  <footer>
+    <p>© 2026 GameLab. Все игры представлены в ознакомительных целях.<br>Для скачивания перейдите в официальный магазин Steam по ссылкам выше.</p>
+  </footer>
+</body>
+</html>

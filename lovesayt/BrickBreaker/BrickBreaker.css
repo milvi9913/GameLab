@@ -1,0 +1,64 @@
+/* BrickBreaker.css — стили для игры Арканоид */
+
+.game-container {
+  max-width: 700px;
+  margin: 2rem auto;
+  text-align: center;
+  background: rgba(20,30,45,.7);
+  backdrop-filter: blur(8px);
+  border-radius: 24px;
+  padding: 2rem;
+  border: 1px solid rgba(255,255,255,.05);
+}
+
+canvas {
+  background: #1a1f2e;
+  border-radius: 16px;
+  box-shadow: 0 10px 20px rgba(0,0,0,.5);
+  margin: 1rem 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 600/400;
+  cursor: none; /* скрываем курсор мыши в зоне игры */
+}
+
+.score {
+  font-size: 1.8rem;
+  color: #ffb347;
+  margin: 1rem 0;
+}
+
+.controls {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 1.5rem 0;
+}
+
+.control-btn {
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.2);
+  color: white;
+  padding: 0.6rem 1.5rem;
+  border-radius: 40px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+}
+
+.control-btn:hover {
+  background: #ffb347;
+  color: #0f172a;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 2rem;
+  color: #a0afc0;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: #ffb347;
+}

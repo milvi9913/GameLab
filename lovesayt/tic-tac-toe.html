@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>GameLab — Крестики-нолики</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .game-container {
+      max-width: 400px;
+      margin: 2rem auto;
+      text-align: center;
+      background: rgba(20,30,45,.7);
+      backdrop-filter: blur(8px);
+      border-radius: 24px;
+      padding: 2rem;
+      border: 1px solid rgba(255,255,255,.05);
+    }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 20px 0;
+    }
+    .cell {
+      aspect-ratio: 1;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 12px;
+      font-size: 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all .2s;
+      color: #ffb347;
+      font-weight: 600;
+    }
+    .cell:hover {
+      background: rgba(255,255,255,.2);
+      transform: scale(1.02);
+    }
+    .cell.disabled {
+      cursor: not-allowed;
+      opacity: 0.8;
+    }
+    .status {
+      font-size: 1.5rem;
+      margin: 1rem 0;
+      color: #fff;
+    }
+    .reset-btn {
+      background: linear-gradient(135deg,#3b82f6,#a855f7);
+      border: none;
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .2s;
+      font-size: 1.2rem;
+    }
+    .reset-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 20px -5px #a855f7;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 2rem;
+      color: #a0afc0;
+      text-decoration: none;
+    }
+    .back-link:hover {
+      color: #ffb347;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-wrapper" style="justify-content: center;">
+    <div class="breadcrumbs">
+  <a href="index.html">Главная</a> <span class="separator">›</span>
+  <a href="index.html#browser">Простые игры</a> <span class="separator">›</span>
+  <span class="current">Крестики-нолики</span>
+</div>
+    <div class="header-left" style="text-align: center;">
+      <h1>GameLab</h1>
+      <div class="subtitle">Крестики-нолики</div>
+    </div>
+  </div>
+
+  <div class="game-container">
+    <div class="board" id="board">
+      <!-- Ячейки заполнятся скриптом -->
+    </div>
+    <div class="status" id="status">Ход: X</div>
+    <button class="reset-btn" id="reset"><i class="fas fa-redo-alt"></i> Новая игра</button>
+    <div style="margin-top: 2rem;">
+      <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Вернуться к играм</a>
+    </div>
+  </div>
+
+  <footer><p>© 2026 GameLab. Все игры представлены в ознакомительных целях.</p></footer>
+
+  <script>
+    const boardEl = document.getElementById('board');
+    const statusEl = document.getElementById('status');
+    const resetBtn = document.getElementById('reset');
+
+    let board = ['', '', '', '', '', '', '', '', ''];
+    let currentPlayer = 'X';
+    let gameActive = true;
+
+    const winningConditions = [
+      [0,1,2], [3,4,5], [6,7,8],
+      [0,3,6], [1,4,7], [2,5,8],
+      [0,4,8], [2,4,6]
+    ];
+
+    function renderBoard() {
+      boardEl.innerHTML = '';
+      board.forEach((value, index) => {
+        const cell = document.createElement('div');
+        cell.classList.add('cell');
+        if (!gameActive || value !== '') cell.classList.add('disabled');
+        cell.textContent = value;
+        cell.dataset.index = index;
+        cell.addEventListener('click', () => handleCellClick(index));
+        boardEl.appendChild(cell);
+      });
+    }
+
+    function handleCellClick(index) {
+      if (!gameActive || board[index] !== '') return;
+      
+      board[index] = currentPlayer;
+      checkResult();
+      if (gameActive) {
+        currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+        statusEl.textContent = `Ход: ${currentPlayer}`;
+      }
+      renderBoard();
+    }
+
+    function checkResult() {
+      let roundWon = false;
+      for (let i = 0; i < winningConditions.length; i++) {
+        const [a,b,c] = winningConditions[i];
+        if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+          roundWon = true;
+          break;
+        }
+      }
+      if (roundWon) {
+        statusEl.textContent = `Победил ${currentPlayer}!`;
+        gameActive = false;
+        return;
+      }
+      if (!board.includes('')) {
+        statusEl.textContent = 'Ничья!';
+        gameActive = false;
+      }
+    }
+
+    function resetGame() {
+      board = ['', '', '', '', '', '', '', '', ''];
+      currentPlayer = 'X';
+      gameActive = true;
+      statusEl.textContent = `Ход: X`;
+      renderBoard();
+    }
+
+    resetBtn.addEventListener('click', resetGame);
+    renderBoard();
+  </script>
+</body>
+</html>
